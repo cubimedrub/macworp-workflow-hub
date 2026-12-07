@@ -17,8 +17,8 @@ on:
 
 env:
   # Repository and commit of MAcWorP to build the validator from. Replace both.
-  MACWORP_REPOSITORY: https://github.com/mpc-bioinformatics/macproqc
-  MACWORP_REVISION: 7362b0ade045d906dec32b59f9b8cfa813fd66dc
+  MACWORP_REPOSITORY: https://github.com/cubimedrub/macworp
+  MACWORP_REVISION: e3dce76a4f67efaff168b71c04ef6a2d78935ada
 
 jobs:
   check:
