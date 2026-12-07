@@ -46,10 +46,23 @@ jobs:
   index:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    # Two merges in a row must not race on the push
+    concurrency:
+      group: index
+      cancel-in-progress: false
+    # Pushing is done with the app token, not GITHUB_TOKEN
     permissions:
-      contents: write
+      contents: read
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
       - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
       - uses: dtolnay/rust-toolchain@stable
       - name: Install the validator
         run: cargo install --locked --git "$MACWORP_REPOSITORY" --rev "$MACWORP_REVISION" macworp_hub_validator
@@ -58,13 +71,17 @@ jobs:
       - name: Write the index
         run: macworp-hub-validate index .
       - name: Commit the index
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
         run: |
-          if git diff --quiet -- index.json; then
+          git add index.json
+          if git diff --cached --quiet -- index.json; then
             echo "index.json is current"
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.json
-            git commit -m "Update index.json"
+            user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
+            git config user.name "${APP_SLUG}[bot]"
+            git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+            git commit -m "Update index.json [skip ci]"
             git push
           fi
