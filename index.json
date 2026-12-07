@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "entries": [
+    {
+      "id": "macworp-nightly",
+      "title": "macproqc (67c6d097331463d4392e54f7b42cfb0cc63e104d)",
+      "summary": "Nightly version of the CUBiMed.RUB's proteomic quality control workflow",
+      "tags": [
+        "proteomics",
+        "quality-control",
+        "mass-spectrometry"
+      ],
+      "license": "MIT",
+      "engine": "Nextflow",
+      "source_kind": "remote",
+      "source": "https://github.com/mpc-bioinformatics/macproqc",
+      "version": "67c6d097331463d4392e54f7b42cfb0cc63e104d",
+      "contact_email": "cubimed@ruhr-uni-bochum.de",
+      "sha256": "01a1c22741dba55fcee077644c81a05d204b0b69b13ba48217a017e56f82c27d"
+    }
+  ]
+}
