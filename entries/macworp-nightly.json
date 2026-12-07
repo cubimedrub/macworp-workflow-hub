@@ -1,0 +1,545 @@
+{
+  "format_version": 1,
+  "title": "macproqc (67c6d097331463d4392e54f7b42cfb0cc63e104d)",
+  "summary": "Nightly version of the CUBiMed.RUB's proteomic quality control workflow",
+  "tags": ["proteomics", "quality-control", "mass-spectrometry"],
+  "license": "MIT",
+  "maintainers": ["Core Unit Bioinformatics @ Ruhr-University Bochum <cubimed@ruhr-uni-bochum.de>"],
+  "export": {
+    "format_version": 1,
+    "name": "macproqc (67c6d097331463d4392e54f7b42cfb0cc63e104d)",
+    "description": "",
+    "configuration": {
+      "engine": "Nextflow",
+      "engine_parameters": [],
+      "source": {
+        "Remote": {
+          "url": "https://github.com/mpc-bioinformatics/macproqc",
+          "version": "67c6d097331463d4392e54f7b42cfb0cc63e104d",
+          "script": "main.nf"
+        }
+      },
+      "dynamic_parameters": [
+        {
+          "Group": {
+            "name": "",
+            "label": "Input/output options",
+            "desc": "Define where the pipeline should find input data and save output data.",
+            "value": null
+          }
+        },
+        {
+          "SampleSheet": {
+            "name": "input",
+            "label": "input",
+            "desc": "Path to comma-separated file containing information about the samples in the experiment.",
+            "value": null
+          }
+        },
+        {
+          "Path": {
+            "name": "input_hdf5_dir",
+            "label": "input_hdf5_dir",
+            "desc": "Directory containing previously extracted metric HDF5 files (*.hdf5), as an alternative to --input.",
+            "value": null,
+            "is_excepting_files": false,
+            "is_excepting_folders": true,
+            "limit": 1,
+            "file_pattern": null,
+            "folder_pattern": null
+          }
+        },
+        {
+          "Text": {
+            "name": "email",
+            "label": "email",
+            "desc": "Email address for completion summary.",
+            "value": null,
+            "is_multiline": false
+          }
+        },
+        {
+          "Group": {
+            "name": "",
+            "label": "FASTA parameters",
+            "desc": "Database settings, to specify the FASTA, create decoys, ...",
+            "value": null
+          }
+        },
+        {
+          "Path": {
+            "name": "fasta",
+            "label": "fasta",
+            "desc": "Global input FASTA protein database",
+            "value": null,
+            "is_excepting_files": true,
+            "is_excepting_folders": false,
+            "limit": 1,
+            "file_pattern": "^\\S+\\.(fasta|fa|fas|faa)(.gz)?$",
+            "folder_pattern": null
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "skip_decoy_generation",
+            "label": "skip_decoy_generation",
+            "desc": "Add this parameter when you want to skip the generation of the decoy database.",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "Text": {
+            "name": "decoy_string",
+            "label": "decoy_string",
+            "desc": "String that is combined with the accession of the protein identifier to indicate a decoy protein.",
+            "value": "DECOY_",
+            "is_multiline": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "decoy_method",
+            "label": "decoy_method",
+            "desc": "Method used to generate decoy sequences.",
+            "value": [
+              "reverse"
+            ],
+            "options": [
+              {
+                "label": "reverse",
+                "value": "reverse"
+              },
+              {
+                "label": "shuffle",
+                "value": "shuffle"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "save_decoy_database",
+            "label": "save_decoy_database",
+            "desc": "Set this parameter to true to save the generated decoy database (for later usage).",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "Group": {
+            "name": "",
+            "label": "Identification parameters",
+            "desc": "Search engine specific settings and general settings for the identification of peptides and proteins in MS data. Additional untypical parameters can be adjucted by the modules.config, see there for reference.",
+            "value": null
+          }
+        },
+        {
+          "Path": {
+            "name": "comet_config_template",
+            "label": "comet_config_template",
+            "desc": "This is the default comet parameters file. In this file, parameters can be set, which are neither passed by common runtime (threads, fasta, ...) or by common search engine parameters. If not set or null, the provided default in assets is used.",
+            "value": null,
+            "is_excepting_files": true,
+            "is_excepting_folders": false,
+            "limit": 1,
+            "file_pattern": null,
+            "folder_pattern": null
+          }
+        },
+        {
+          "Float": {
+            "name": "peptide_mass_tolerance_upper",
+            "label": "peptide_mass_tolerance_upper",
+            "desc": "Comet parameter: peptide_mass_tolerance_upper, upper bound of the precursor mass tolerance",
+            "value": 5.0,
+            "min": null,
+            "max": null
+          }
+        },
+        {
+          "Float": {
+            "name": "peptide_mass_tolerance_lower",
+            "label": "peptide_mass_tolerance_lower",
+            "desc": "Comet parameter: peptide_mass_tolerance_lower, lower bound of the precursor mass tolerance; USUALLY NEGATIVE TO BE LOWER THAN 0",
+            "value": -5.0,
+            "min": null,
+            "max": null
+          }
+        },
+        {
+          "Integer": {
+            "name": "peptide_mass_units",
+            "label": "peptide_mass_units",
+            "desc": "Comet parameter: peptide_mass_units, 0=amu, 1=mmu, 2=ppm",
+            "value": 2,
+            "min": 0,
+            "max": 2
+          }
+        },
+        {
+          "Integer": {
+            "name": "isotope_error",
+            "label": "isotope_error",
+            "desc": "Comet parameter: isotope_error, 0=off, 1=0/1 (C13 error), 2=0/1/2, 3=0/1/2/3, 4=-1/0/1/2/3, 5=-1/0/1",
+            "value": 2,
+            "min": 0,
+            "max": 5
+          }
+        },
+        {
+          "Float": {
+            "name": "fragment_bin_tol",
+            "label": "fragment_bin_tol",
+            "desc": "Comet parameter: fragment_bin_tol, binning to use on fragment ions",
+            "value": 0.02,
+            "min": null,
+            "max": null
+          }
+        },
+        {
+          "Float": {
+            "name": "fragment_bin_offset",
+            "label": "fragment_bin_offset",
+            "desc": "Comet parameter: fragment_bin_offset, offset position to start the binning (0.0 to 1.0)",
+            "value": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "Integer": {
+            "name": "theoretical_fragment_ions",
+            "label": "theoretical_fragment_ions",
+            "desc": "Comet parameter: theoretical_fragment_ions, 0=use flanking peaks, 1=M peak only",
+            "value": 0,
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "Integer": {
+            "name": "psms_per_spectrum",
+            "label": "psms_per_spectrum",
+            "desc": "Comet parameter: num_output_lines: num peptide results to show",
+            "value": 5,
+            "min": 1,
+            "max": null
+          }
+        },
+        {
+          "Text": {
+            "name": "variable_modifications",
+            "label": "variable_modifications",
+            "desc": "Comet parameter: adjust or add the variable modifications to overwrite in the template. The actual string MUST be in single quotes inside a string, like \"'variable_mod01 = 15.9949 M 0 3 -1 0 0 0.0'\". Variables are defined like in the comet params file (with 'variable_modXX = ...'). Multiple modifications can be defined by separating them with a semicolon.",
+            "value": null,
+            "is_multiline": false
+          }
+        },
+        {
+          "Text": {
+            "name": "static_modifications",
+            "label": "static_modifications",
+            "desc": "Comet parameter: set the variable modifications to overwrite in the template.The actual string MUST be in single quotes inside a string, like \"'add_C_cysteine = 57.021464'\". The variables are defined like in the comet params file (with 'add_XX_... = ...'). Multiple modifications can be defined by separating them with a semicolon.",
+            "value": null,
+            "is_multiline": false
+          }
+        },
+        {
+          "Text": {
+            "name": "label_modifications",
+            "label": "label_modifications",
+            "desc": "Additional Comet static modifications appended only for the labelled COMETCONFIG search. Use the same syntax as static_modifications, for example \"'add_K_lysine = 8.014199;add_R_arginine = 10.008269'\".",
+            "value": null,
+            "is_multiline": false
+          }
+        },
+        {
+          "Float": {
+            "name": "pia_fdr_threshold",
+            "label": "pia_fdr_threshold",
+            "desc": "FDR threshold used by PIA for the final PSM-, peptide- and protein-level filtering.",
+            "value": 0.01,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "Float": {
+            "name": "pia_prefilter_threshold",
+            "label": "pia_prefilter_threshold",
+            "desc": "FDR threshold used by PIA's optional PSM-level pre-filtering pass, run before the final --pia_fdr_threshold analysis on the unlabelled search to speed up the total time and reduce the memory consumption for the whole analysis. Set to 0 to disable pre-filtering.",
+            "value": 0.05,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        {
+          "Group": {
+            "name": "",
+            "label": "Pipeline steps",
+            "desc": "Enable or disable single steps of the pipeline.",
+            "value": null
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "skip_metrics_extraction",
+            "label": "skip_metrics_extraction",
+            "desc": "Skip the metrics extraction (spectra preparation, identification and metric collection).",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "skip_identification",
+            "label": "skip_identification",
+            "desc": "Skip the identification (Comet and PIA) during the metrics extraction.",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "skip_mzqc_export",
+            "label": "skip_mzqc_export",
+            "desc": "Skip the export of the metrics to mzQC.",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "skip_visualization",
+            "label": "skip_visualization",
+            "desc": "Skip the visualization of the metrics.",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "ignore_failed_runs",
+            "label": "ignore_failed_runs",
+            "desc": "Ignore failures of single MS runs in the steps reading the raw files and process all other runs.",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "Group": {
+            "name": "",
+            "label": "Spike-in parameters",
+            "desc": "Parameters for any spike-in analyses.",
+            "value": null
+          }
+        },
+        {
+          "Path": {
+            "name": "spike_ins_table",
+            "label": "spike_ins_table",
+            "desc": "Spike-ins reference table as a csv file. Please refer to the [usage docs](https://mpc-bioinformatics.github.io/macproqc/usage) for details on the required format and columns.",
+            "value": null,
+            "is_excepting_files": true,
+            "is_excepting_folders": false,
+            "limit": 1,
+            "file_pattern": "^\\S+\\.csv$",
+            "folder_pattern": null
+          }
+        },
+        {
+          "Group": {
+            "name": "",
+            "label": "Visualization parameters",
+            "desc": "Parameters for the visualization of the QC results.",
+            "value": null
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "output_table_type",
+            "label": "output_table_type",
+            "desc": "Output format for the summary table",
+            "value": [
+              "tsv"
+            ],
+            "options": [
+              {
+                "label": "tsv",
+                "value": "tsv"
+              },
+              {
+                "label": "csv",
+                "value": "csv"
+              },
+              {
+                "label": "xlsx",
+                "value": "xlsx"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "figure_format",
+            "label": "figure_format",
+            "desc": "Output format for figures (plotly, html, or both as 'html,plotly', which is also the default)",
+            "value": [
+              "html,plotly"
+            ],
+            "options": [
+              {
+                "label": "plotly",
+                "value": "plotly"
+              },
+              {
+                "label": "html",
+                "value": "html"
+              },
+              {
+                "label": "html,plotly",
+                "value": "html,plotly"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "Group": {
+            "name": "",
+            "label": "Generic options",
+            "desc": "Less common options for the pipeline, typically set in a config file.",
+            "value": null
+          }
+        },
+        {
+          "Text": {
+            "name": "help",
+            "label": "help",
+            "desc": "Display the help message.",
+            "value": null,
+            "is_multiline": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "help_full",
+            "label": "help_full",
+            "desc": "Display the full detailed help message.",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        },
+        {
+          "ValueSelect": {
+            "name": "show_hidden",
+            "label": "show_hidden",
+            "desc": "Display hidden parameters in the help message (only works when --help or --help_full are provided).",
+            "value": null,
+            "options": [
+              {
+                "label": "true",
+                "value": "true"
+              },
+              {
+                "label": "false",
+                "value": "false"
+              }
+            ],
+            "is_multiselect": false
+          }
+        }
+      ],
+      "fixed_parameters": [],
+      "cleanup_on_success": false,
+      "contact_email": "cubimed@ruhr-uni-bochum.de",
+      "contact_name": "Core Unit Bioinformatics @ Ruhr-University Bochum",
+      "container_runtimes": [
+        "docker"
+      ]
+    }
+  }
+}
